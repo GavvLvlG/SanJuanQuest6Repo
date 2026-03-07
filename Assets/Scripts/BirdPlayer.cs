@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class BirdPlayer : MonoBehaviour
 {
+    public AudioManager audioManager;
     public PigGameManager gameManager;
 
     public Rigidbody2D rBody;
@@ -10,9 +11,13 @@ public class BirdPlayer : MonoBehaviour
     private InputAction action1;
     private float flapPower = 6.0f;
 
+    private AudioSource audioSource;
+    
+
     private void Start()
     {
         action1 = playerInput.actions.FindAction("Action1");
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -20,6 +25,7 @@ public class BirdPlayer : MonoBehaviour
         if (action1.WasPressedThisFrame())
         {
             rBody.linearVelocityY = flapPower;
+            audioManager.Play("BirdFlap");
         }
     }
 
@@ -28,6 +34,7 @@ public class BirdPlayer : MonoBehaviour
         if (collision.tag == "Enemy")
         {
             gameManager.EnableGameOver("Game Over");
+            audioManager.Play("BirdDed");
             Destroy(gameObject);
         }
     }
